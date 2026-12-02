@@ -48,7 +48,7 @@
                 <div class="featured-menu-content__img-wrap">
                     {{ renderIcon.icon({name: icon, extraClass: 'featured-menu-content__icon'}) }}
                 </div>
-                <h4 class="featured-menu-content__title">{{- contentNode.titles|localized_value|e -}}</h4>
+                <h2 class="h4 featured-menu-content__title">{{- contentNode.titles|localized_value|e -}}</h2>
                 <div class="featured-menu-content__description line-clamp">
                     {% if contentNode.resolvedContentVariant.description is defined
                         and contentNode.resolvedContentVariant.description is not empty %}
