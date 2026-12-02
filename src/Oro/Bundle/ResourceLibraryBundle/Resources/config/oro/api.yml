@@ -1,0 +1,14 @@
+api:
+    entities:
+        Oro\Bundle\WebCatalogBundle\Entity\ContentVariant:
+            fields:
+                description:
+                    exclude: true # should be exposed via "content" relationship
+                pdf_file:
+                    exclude: true # should be exposed via "content" relationship
+                video:
+                    exclude: true # should be exposed via "content" relationship
+                news_announcements_article:
+                    exclude: true # should be exposed via "content" relationship
+                media_kit:
+                    exclude: true # should be exposed via "content" relationship
