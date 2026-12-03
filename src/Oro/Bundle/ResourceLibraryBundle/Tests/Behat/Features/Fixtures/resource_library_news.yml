@@ -1,0 +1,89 @@
+include:
+    - '@OroProductBundle:default_webcatalog.yml'
+    - '@OroCustomerBundle:CustomerUserAmandaRCole.yml'
+
+Oro\Bundle\ResourceLibraryBundle\Entity\NewsAnnouncementsArticle:
+    productLaunchArticle:
+        description: 'Product launch article description'
+        shortDescription: 'Product launch article short description'
+        createdAt: '<(new DateTime("2026-10-13 08:43:00", new DateTimeZone("UTC")))>'
+
+Oro\Bundle\WebCatalogBundle\Entity\ContentNode:
+    nodeDefaultWebCatalog:
+        __calls:
+            - addTitle: ['@localValueDefaultWebCatalog']
+            - addContentVariant: ['@defaultWebCatalogVariant']
+            - addScope: ['@defaultWebCatalogScope']
+        webCatalog: '@webCatalog'
+
+    nodeResourceLibrary:
+        __calls:
+            - addTitle: ['@localValueResourceLibrary']
+            - addSlugPrototype: ['@localValueResourceLibrarySlug']
+            - addLocalizedUrl: ['@localValueResourceLibrarySlug']
+            - addContentVariant: ['@resourceLibraryVariant']
+            - addScope: ['@defaultWebCatalogScope']
+        ParentNode: '@nodeDefaultWebCatalog'
+        webCatalog: '@webCatalog'
+
+    nodeNewsAnnouncements:
+        __calls:
+            - addTitle: ['@localValueNewsAnnouncements']
+            - addSlugPrototype: ['@localValueNewsAnnouncementsSlug']
+            - addLocalizedUrl: ['@localValueNewsAnnouncementsSlug']
+            - addContentVariant: ['@newsAnnouncementsVariant']
+            - addScope: ['@defaultWebCatalogScope']
+        ParentNode: '@nodeResourceLibrary'
+        webCatalog: '@webCatalog'
+
+    nodeProductLaunch:
+        __calls:
+            - addTitle: ['@localValueProductLaunch']
+            - addSlugPrototype: ['@localValueProductLaunchSlug']
+            - addLocalizedUrl: ['@localValueProductLaunchSlug']
+            - addContentVariant: ['@productLaunchVariant']
+            - addScope: ['@defaultWebCatalogScope']
+        ParentNode: '@nodeNewsAnnouncements'
+        webCatalog: '@webCatalog'
+
+Oro\Bundle\LocaleBundle\Entity\LocalizedFallbackValue:
+    localValueDefaultWebCatalog:
+        string: 'Default Web Catalog'
+    localValueResourceLibrary:
+        string: 'Resource Library'
+    localValueResourceLibrarySlug:
+        string: 'resource-library'
+    localValueNewsAnnouncements:
+        string: 'News & Announcements'
+    localValueNewsAnnouncementsSlug:
+        string: 'news-announcements'
+    localValueProductLaunch:
+        string: 'Product Launch'
+    localValueProductLaunchSlug:
+        string: 'product-launch'
+
+Oro\Bundle\WebCatalogBundle\Entity\ContentVariant:
+    defaultWebCatalogVariant:
+        type: 'system_page'
+        systemPageRoute: 'oro_frontend_root'
+        default: true
+        __calls:
+            - addScope: ['@defaultWebCatalogScope']
+    resourceLibraryVariant:
+        type: 'resource_library'
+        description: 'Resource library description'
+        default: true
+        __calls:
+            - addScope: ['@defaultWebCatalogScope']
+    newsAnnouncementsVariant:
+        type: 'oro_news_announcements'
+        description: 'News and announcements description'
+        default: true
+        __calls:
+            - addScope: ['@defaultWebCatalogScope']
+    productLaunchVariant:
+        type: 'oro_news_announcements_article'
+        newsAnnouncementsArticle: '@productLaunchArticle'
+        default: true
+        __calls:
+            - addScope: ['@defaultWebCatalogScope']
