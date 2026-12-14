@@ -24,7 +24,8 @@
     {% set attr = layout_attr_defaults(attr, {
         '~class': ' resource-library-newsposts',
         'data-page-component-module': 'orofrontend/js/app/components/list-slider-component',
-        '~data-page-component-options': slider_options
+        '~data-page-component-options': slider_options,
+        'role': 'region'
     }) %}
 
     <div {{ block('block_attributes') }}>
@@ -59,7 +60,8 @@
 
 {% block _article_list_item_widget %}
     {% set attr = layout_attr_defaults(attr, {
-        '~class': ' resource-library-newspost resource-library-newsposts__item'
+        '~class': ' resource-library-newspost resource-library-newsposts__item',
+        'role': 'group'
     }) %}
 
     <div {{ block('block_attributes') }}>

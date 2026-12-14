@@ -105,6 +105,7 @@
 {% block _video_list_section_other_item_embed_widget %}
     {% set attr = layout_attr_defaults(attr, {
         'src': item.resolvedContentVariant.video.link|replace({'://youtu.be/': '://www.youtube.com/embed/'}),
+        'title': item.titles|localized_value,
         '~class': ' resource-library-article__embed'
     }) %}
 

@@ -54,6 +54,7 @@ layout:
                     options:
                         path: '=data["resolvedContentNode"].getResolvedContentVariant().video.getLink()'
                         attr:
+                            title: '=data["locale"].getLocalizedValue(data["resolvedContentNode"].getTitles())'
                             allow: 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'
                 video_list_section_item_title:
                     blockType: text
